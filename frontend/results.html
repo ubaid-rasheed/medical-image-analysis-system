@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Results — MedImage Analyze</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="/dashboard.html"><span class="brand-mark">M</span>MedImage Analyze</a>
+      <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-outline-secondary" href="/dashboard.html">Dashboard</a>
+        <a class="btn btn-sm btn-brand" href="/upload.html">Upload</a>
+        <button class="btn btn-sm btn-outline-secondary" type="button" data-logout>Log out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <div id="results-alert" class="alert alert-danger d-none" role="alert"></div>
+    <p id="results-loading" class="text-muted">Loading results…</p>
+
+    <div id="results-content" class="d-none">
+      <section class="panel mb-3">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <h1 class="h3" id="result-filename">Image</h1>
+            <p class="mb-2">
+              Modality: <span class="badge badge-modality" id="result-modality">—</span>
+              &nbsp; Analysis:
+              <span class="badge text-bg-secondary" id="result-availability">—</span>
+            </p>
+            <div class="preview-box">
+              <img id="result-image" alt="Original medical image" />
+            </div>
+            <p class="small text-muted mt-2 mb-0">Original uploaded image (unchanged).</p>
+          </div>
+          <div class="col-md-7">
+            <div id="classification-block" class="d-none">
+              <h2 class="h5">Computer vision result</h2>
+              <div class="row g-2 mb-3">
+                <div class="col-sm-4">
+                  <div class="result-metric">
+                    <span>Classification</span>
+                    <strong id="result-classification">—</strong>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="result-metric">
+                    <span>Confidence score</span>
+                    <strong id="result-confidence">—</strong>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="result-metric">
+                    <span>Model</span>
+                    <strong id="result-model">—</strong>
+                  </div>
+                </div>
+              </div>
+              <p class="small text-muted">
+                Confidence is a <strong>model score</strong>, not a disease probability.
+                Production systems would use DenseNet121 / a fine-tuned chest X-ray model;
+                this demo uses <em>DemoChestXRayClassifier</em> for a stable runnable MVP.
+              </p>
+            </div>
+
+            <div id="unavailable-block" class="d-none">
+              <h2 class="h5">Analysis not available</h2>
+              <p id="unavailable-message" class="mb-0"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel mb-3">
+        <h2 class="h5">Explanation</h2>
+        <p id="nlp-explanation"></p>
+        <h3 class="h6 mt-3">Condition information</h3>
+        <p id="nlp-condition" class="text-muted"></p>
+        <h3 class="h6">Common symptoms</h3>
+        <ul id="nlp-symptoms"></ul>
+        <h3 class="h6">Suggested specialist</h3>
+        <p id="nlp-specialist"></p>
+        <h3 class="h6">Sources</h3>
+        <ul id="nlp-sources" class="source-list"></ul>
+      </section>
+
+      <div class="disclaimer" id="nlp-disclaimer">
+        This system is not a substitute for professional medical evaluation.
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/results.js"></script>
+</body>
+</html>

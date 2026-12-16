@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedImage Analyze — Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="/"><span class="brand-mark">M</span>MedImage Analyze</a>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="/login.html">Log in</a>
+        <a class="btn btn-brand btn-sm" href="/register.html">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <p class="text-uppercase small fw-semibold mb-2" style="color:#0d6e6e; letter-spacing:.06em;">University demo MVP</p>
+      <h1>Medical image upload &amp; chest X-ray screening demo</h1>
+      <p class="lead-muted mb-4">
+        Register as a patient, upload medical images, and run a demo chest X-ray analysis with a curated explanation.
+        CT, MRI, and Ultrasound are stored without fake AI predictions.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-brand btn-lg" href="/register.html">Create patient account</a>
+        <a class="btn btn-outline-secondary btn-lg" href="/login.html">Log in</a>
+      </div>
+    </section>
+
+    <div class="row g-3 mt-3">
+      <div class="col-md-4">
+        <div class="panel h-100">
+          <h2 class="h5">1. Account</h2>
+          <p class="text-muted mb-0">Secure register / login with hashed passwords and session auth.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="panel h-100">
+          <h2 class="h5">2. Upload</h2>
+          <p class="text-muted mb-0">JPG/PNG for X-Ray, CT, MRI, or Ultrasound — preview and save to disk + DB.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="panel h-100">
+          <h2 class="h5">3. Analyze</h2>
+          <p class="text-muted mb-0">Chest X-ray only: CV classification + NLP explanation. Clear “unavailable” for other modalities.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer mt-4">
+      Medical disclaimer: This system is not a substitute for professional medical evaluation.
+      Demo classifier labels are for academic demonstration only.
+    </div>
+    <p class="footer-note">Flask backend · CV/NLP services · patient-scoped image access</p>
+  </main>
+</body>
+</html>

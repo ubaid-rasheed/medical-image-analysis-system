@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upload — MedImage Analyze</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="/dashboard.html"><span class="brand-mark">M</span>MedImage Analyze</a>
+      <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-outline-secondary" href="/dashboard.html">Dashboard</a>
+        <button class="btn btn-sm btn-outline-secondary" type="button" data-logout>Log out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <section class="panel">
+      <h1 class="h3">Upload medical image</h1>
+      <p class="text-muted">Accepted formats: JPG, JPEG, PNG. Original file is stored unchanged.</p>
+
+      <div id="upload-alert" class="alert alert-danger d-none" role="alert"></div>
+      <div id="upload-success" class="alert alert-success d-none" role="alert"></div>
+
+      <form id="upload-form" class="row g-4">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label class="form-label" for="modality">Imaging modality</label>
+            <select class="form-select" id="modality" required>
+              <option value="">Select modality…</option>
+              <option value="X-Ray">X-Ray (chest — AI analysis available)</option>
+              <option value="CT">CT (stored only)</option>
+              <option value="MRI">MRI (stored only)</option>
+              <option value="Ultrasound">Ultrasound (stored only)</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="file">Image file</label>
+            <input class="form-control" type="file" id="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required />
+          </div>
+          <button class="btn btn-brand" type="submit" id="submit-btn">Upload image</button>
+          <a id="analyze-btn" class="btn btn-accent ms-2 d-none" href="#">Analyze &amp; view results</a>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Preview</label>
+          <div class="preview-box">
+            <p id="preview-hint" class="text-muted mb-0">Select a file to preview</p>
+            <img id="preview-img" class="d-none" alt="Upload preview" />
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <div class="disclaimer mt-4">
+      AI analysis runs only for chest X-ray. Other modalities show an explicit “not available” message — never fake predictions.
+    </div>
+  </main>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/upload.js"></script>
+</body>
+</html>

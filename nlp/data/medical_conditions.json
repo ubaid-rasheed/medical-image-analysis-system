@@ -1,0 +1,55 @@
+{
+  "Possible Pneumonia": {
+    "explanation": "The chest X-ray analysis suggests imaging patterns that can be associated with pneumonia. Opacity or consolidation in lung fields may appear denser than surrounding tissue. This is a screening-style demo result and must be confirmed by a clinician with full clinical context.",
+    "condition_information": "Pneumonia is an infection that inflames air sacs in one or both lungs. Air sacs may fill with fluid or pus, which can cause cough, fever, chills, and difficulty breathing. Causes include bacteria, viruses, or fungi. Imaging supports clinical evaluation but does not replace it.",
+    "common_symptoms": [
+      "Cough (may produce phlegm)",
+      "Fever or chills",
+      "Shortness of breath",
+      "Chest pain when breathing or coughing",
+      "Fatigue"
+    ],
+    "suggested_specialist": "Pulmonologist or primary care physician",
+    "sources": [
+      {
+        "title": "CDC — Pneumonia",
+        "url": "https://www.cdc.gov/pneumonia/index.html"
+      },
+      {
+        "title": "NIH / MedlinePlus — Pneumonia",
+        "url": "https://medlineplus.gov/pneumonia.html"
+      }
+    ]
+  },
+  "Normal": {
+    "explanation": "The chest X-ray analysis did not detect strong imaging patterns associated with common abnormalities in this demo classifier. A 'Normal' label does not guarantee the absence of disease. Always discuss results with a qualified healthcare professional.",
+    "condition_information": "A normal chest X-ray typically shows clear lung fields, a normal heart size silhouette, and no obvious masses, consolidations, or large pleural effusions. Subtle findings can still be missed by automated tools and by human readers without clinical correlation.",
+    "common_symptoms": [
+      "No specific symptoms implied by a normal imaging screen",
+      "Seek care if you have persistent cough, fever, chest pain, or breathing difficulty"
+    ],
+    "suggested_specialist": "Primary care physician (if symptoms are present)",
+    "sources": [
+      {
+        "title": "RadiologyInfo — Chest X-ray",
+        "url": "https://www.radiologyinfo.org/en/info/chestrad"
+      },
+      {
+        "title": "NIH / MedlinePlus — Chest X-ray",
+        "url": "https://medlineplus.gov/ency/article/003804.htm"
+      }
+    ]
+  },
+  "Unavailable": {
+    "explanation": "AI analysis is only enabled for chest X-ray images in this MVP. CT, MRI, and Ultrasound uploads are stored securely for your records, but no automated classification is performed.",
+    "condition_information": "Different imaging modalities require specialized models and clinical protocols. This demonstration system limits automated analysis to chest X-ray to avoid unsupported or misleading predictions.",
+    "common_symptoms": [],
+    "suggested_specialist": "Consult the appropriate specialist based on the ordered study (e.g., radiologist, neurologist, orthopedist).",
+    "sources": [
+      {
+        "title": "RadiologyInfo — Patient information on medical imaging",
+        "url": "https://www.radiologyinfo.org/"
+      }
+    ]
+  }
+}
